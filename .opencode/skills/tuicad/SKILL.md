@@ -135,8 +135,8 @@ Rules:
 ## Requirements
 
 KiCad 10 (tested), Python 3.11+, Windows (tested) or macOS/Linux (untested),
-~500 MB. The `--planner llm` mode needs an `NVIDIA_API_KEY`; the default
-555-flasher class runs with no key.
+~500 MB. No API keys: you (the calling agent) are the designer, and TUICAD
+holds no LLM. The shipped flasher class also runs with no key.
 
 ## Honesty
 

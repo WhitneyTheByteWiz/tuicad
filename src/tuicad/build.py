@@ -155,8 +155,9 @@ def build_board(
 ) -> BuildRecord:
     """Run the full pipeline for intent_text and file the build.
 
-    planner makes every circuit decision (a deterministic planner today; an
-    LLM planner when one is wired in). write_schematic authors the
+    planner makes every circuit decision. That is either the calling agent
+    (a terminal AI driving this pipeline through the tuicad skill) or a
+    deterministic board-class planner. write_schematic authors the
     schematic, because KiCad exposes no schematic Python API.
 
     The fab export is approval-gated (G5): pass a token minted by the

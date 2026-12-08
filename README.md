@@ -7,20 +7,16 @@
 
 # TUICAD
 
-**Describe a board. Get a manufacturable PCB.**
+**TUICAD connects your terminal AI to the real KiCad toolchain — so the AI that chats with you is the one that designs the board.**
 
-TUICAD is an AI agent that drives the real [KiCad](https://www.kicad.org/) toolchain end to end: it designs the circuit, draws the schematic, places and routes the board, checks it with a fail-closed DRC gate, and exports fab-ready Gerbers, drill files, BOM, pick-and-place and 3D models.
+You describe the board in plain English. Your agent (Claude Code, Codex, any terminal AI with the `tuicad` skill) decides the circuit — topology, parts, values, placement, routing — and drives TUICAD, which builds the design in real KiCad, gates it (DRC + your signed approval), and files a fab-ready package: Gerbers, drill, BOM, pick-and-place, 3D models.
 
-```
-tuicad.cmd "USB-powered 555-timer LED flasher, 4 LEDs, USB-C in"
-```
-
-One command, one folder of files a fab house accepts.
+There is **no built-in LLM** and **no API key to manage**. The intelligence is your agent; TUICAD is the hands and the gates.
 
 ## Who this is for
 
-- **Makers and engineers** who want a working, DRC-clean board from an English description — not a simulator, not a chat answer, actual KiCad files.
-- **Agent builders** who want a reference for driving KiCad (`pcbnew`, `kicad-cli`) from an AI agent.
+- **Makers and engineers** who want their terminal AI to produce a real, DRC-clean, orderable board — not a chat answer about one.
+- **Agent builders** who want a working reference for driving KiCad (`pcbnew`, `kicad-cli`) from an agent.
 - **Not (yet)** for high-speed/HDI designs: TUICAD targets simple 2-layer boards today.
 
 ## Quick start
@@ -33,14 +29,9 @@ cd tuicad
 tuicad.cmd "USB-powered 555-timer LED flasher, 4 LEDs, USB-C in"
 ```
 
-The default run builds the proven 555-flasher class and needs **no API key**. For arbitrary board descriptions, set `NVIDIA_API_KEY` and pass `--planner llm`:
+That runs the shipped 555-flasher class and needs nothing else. To build *your* board, open this repo in your terminal AI (with the `tuicad` skill installed — see [MANUAL.md](MANUAL.md)) and ask it to design it; it writes the design ops, drives the pipeline, and iterates until DRC is clean.
 
-```bat
-setx NVIDIA_API_KEY your-key
-tuicad.cmd "ESP32 sensor hub, I2C temperature + OLED, USB-C power" --planner llm --auto-approve
-```
-
-> Approval: by default every build stops at a signed-approval gate before fab export. `--auto-approve` is for operator-driven runs only. Nothing reaches the output folder without both gates passing.
+> Approval: every build stops at a signed-approval gate before fab export. The gate is enforced by the pipeline, not by politeness. `--auto-approve` is for runs you are driving yourself.
 
 ## What you get
 
@@ -55,25 +46,25 @@ PCB STORAGE ROOM/<name>-<timestamp>/
 ## How it works
 
 1. **You describe** the board in plain English.
-2. **The agent designs it** — circuit, schematic, placement, routing — driving the real KiCad binaries, not a model of them.
+2. **Your agent designs it** — circuit, schematic, placement, routing — driving the real KiCad binaries, not a model of them.
 3. **Two gates**: (1) `kicad-cli` DRC must report 0 violations / 0 unconnected / 0 schematic-parity issues; (2) your approval, HMAC-signed and bound to that exact design.
 4. **You get** fab-ready files plus the editable KiCad project for the next revision.
 
 ![how it works](docs/assets/demo.svg)
 
-Design decisions are made by the planner (LLM or deterministic class); the pipeline only executes, validates, and gates. If the design ops are invalid, nothing touches the board. If DRC fails, the loop feeds violations back and retries.
+The agent's design decisions are validated atomically before anything touches the board; invalid ops change nothing. If DRC fails, the agent reads the report and fixes the design — that loop is the skill's job.
 
 ## Honest status
 
 - Tested on Windows + KiCad 10. macOS/Linux paths exist but are untested.
 - Simple 2-layer boards today; the flasher class is the proven end-to-end path.
-- LLM-designed boards need human review before ordering — the gates catch DRC, not bad engineering judgment.
-- The 555-flasher demo is script-specified: it proves the machinery, not AI design. With `--planner llm`, the AI is doing the designing.
+- AI-designed boards need human review before ordering — the gates catch DRC, not bad engineering judgment.
+- The 555-flasher demo is script-specified: it proves the machinery, not AI design. When your agent writes the ops, that *is* the AI designing.
 
 ## Read more
 
 - [MANUAL.md](MANUAL.md) — operator manual: build, review, order, extend
-- [.opencode/skills/tuicad/SKILL.md](.opencode/skills/tuicad/SKILL.md) — the KiCad automation playbook for agents (works with TUICAD itself)
+- [SKILL.md](.opencode/skills/tuicad/SKILL.md) — the KiCad automation playbook your agent loads
 - [docs/superpowers/specs/2026-12-04-tuicad-design.md](docs/superpowers/specs/2026-12-04-tuicad-design.md) — original design spec
 
 ## License

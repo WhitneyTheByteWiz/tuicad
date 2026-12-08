@@ -51,7 +51,7 @@ class FakeProject:
 
 
 class FakePlanner:
-    """Stands in for the LLM planner: decides design ops from intent."""
+    """Stands in for the agent design step: decides design ops from intent."""
 
     def __init__(self, ops: list) -> None:
         self._ops = ops

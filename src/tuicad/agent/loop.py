@@ -17,9 +17,12 @@ from tuicad.design.ops import DesignOp, UserIntent
 class DesignPlanner(Protocol):
     """Turns plain-English intent into design operations.
 
-    Production implementations call an LLM; tests substitute a deterministic
-    planner. The protocol deliberately receives only the intent, so the agent
-    (not the user) decides the circuit content.
+    The interface this repo is built around: a terminal AI (or any agent
+    driving the pipeline, see the tuicad skill) implements this by deciding
+    the design and emitting ops; the shipped deterministic board classes are
+    another implementation, and tests substitute their own. The protocol
+    deliberately receives only the intent, so the designer decides the
+    circuit content, never this loop.
     """
 
     def plan(self, intent: UserIntent) -> Sequence[DesignOp]: ...

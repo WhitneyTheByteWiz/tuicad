@@ -9,7 +9,7 @@ Board class drawn from the attached "e2 cintrol board drawing.png":
 - Three-phase power input on J1; field connectors on the right edge
 - 2-layer board: F.Cu signals, B.Cu ground trunk
 
-This is the v1 deterministic stand-in for an LLM planner. Every circuit decision
+This is a deterministic board-class planner: it settles the design decisions itself rather than deferring to the calling agent. Every circuit decision
 (topology, parts, values, placement, routing) is script-specified here, not
 decided by an AI.
 """

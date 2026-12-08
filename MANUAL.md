@@ -14,37 +14,39 @@ folder is what JLCPCB/Pcbway accept.
 
 - KiCad 10 on Windows, installed at C:\Program Files\KiCad\10.0
 - The repo: the repo root (commands below run from its root)
-- NVIDIA_API_KEY, only for --planner llm mode. Set it once with
-  "setx NVIDIA_API_KEY your-key", then reopen the terminal. The launcher
-  tells you if it is missing.
-- An approval secret, any string you choose, for the approval gate:
-  "setx tuicad_APPROVAL_SECRET your-secret"
+- A terminal AI with the tuicad skill (Claude Code, Codex, any agent that
+  loads SKILL.md) for designing any board that is not the built-in class.
+  Your agent is the designer; TUICAD is the pipeline. No API key is needed
+  by TUICAD itself - the AI is the one you already talk to.
+- An approval secret, any string you choose, for the approval gate. Set the
+  env var `tuicad_APPROVAL_SECRET` (or point `tuicad_APPROVAL_SECRET_FILE`
+  at a file containing it). On Windows: "setx tuicad_APPROVAL_SECRET your-secret",
+  then reopen the terminal.
 
-## 2. Build a board (the one command)
+## 2. Build a board (two paths)
+
+**Path A - see the pipeline work (no AI involved):**
 
     cd the repo root
-    tuicad.cmd "what you want to build" --planner llm --auto-approve
+    tuicad.cmd "USB-powered 555-timer LED flasher, 4 LEDs, USB-C in, two mounting holes" --auto-approve
 
-Example:
+This builds the proven 555-flasher board class: KiCad builds the board and
+schematic, DRC runs, and - once you approve - the fab package is filed.
 
-    tuicad.cmd "USB-powered 555-timer LED flasher, 4 LEDs, USB-C in, two mounting holes" --planner llm --auto-approve
+**Path B - build YOUR board (the point of TUICAD):**
 
-What happens, in order: your description becomes a design specification,
-the planner produces the circuit, KiCad builds the board and schematic,
-and DRC runs. Any findings feed back to the planner, which repairs and
-resubmits (up to 5 rounds). Your approval then gates the export, and the
-Gerbers, drill, BOM, pick-and-place and 3D models are written and filed.
+Open this repo in your terminal AI (Claude Code, Codex, any agent that loads
+SKILL.md) and ask it to design your board. Your agent is the designer: it
+chooses the topology, parts and values, writes the design ops, and drives
+this pipeline. It reads DRC failures and fixes the design until the board
+is clean, then stops for your approval before anything ships.
 
-Two planner modes:
+There is no hosted LLM and no API key inside TUICAD. The intelligence is
+your agent; TUICAD is the hands and the gates.
 
-- --planner llm: the AI designs any board you describe. Needs
-  NVIDIA_API_KEY.
-- Default (no flag): deterministic mode, the proven 555-flasher board
-  class. Use it to see the machinery with no API key and no latency.
-
-A note on honesty: deterministic mode runs a design a script specified. It
-proves the pipeline, not AI design. Only --planner llm is the AI designing
-the board, and the build report says which one ran.
+A note on honesty: the flasher class proves the machinery, not AI design.
+When your agent writes the ops, that *is* the AI designing the board - and
+the build report says which path produced it.
 
 ## 3. Find your build
 
@@ -100,14 +102,12 @@ longer matches and export refuses. Re-run the approval for the new design.
 
 ## 7. When something goes wrong
 
-- "NVIDIA_API_KEY is not set": llm mode without a key. Run
-  "setx NVIDIA_API_KEY ...", reopen the terminal, retry.
-- "DRC blocked the build: N violations": the planner did not converge in
-  5 rounds. Simplify the ask ("2-layer board, through-hole parts") or
-  retry; the repair loop is stochastic.
-- 504 or a timeout from the endpoint: NVIDIA free-tier flakiness. Just
-  re-run; the driver already falls through the model chain (step-5-preview,
-  kimi-k3.1-pro, nemotron-ultra, nemotron-nano-omni).
+- "no approval secret configured": set `tuicad_APPROVAL_SECRET` (see section 1)
+  and reopen the terminal.
+- "DRC blocked the build: N violations": the design your agent wrote did
+  not pass. Read the violations (they carry nets and positions), have your
+  agent fix the ops, and rebuild. Iterate; there is no retry loop inside
+  TUICAD - the agent drives that loop.
 - "incomplete fab artifacts": the export produced fewer files than
   expected. Re-run once; if it persists, the message names the output
   folder, so inspect it.
@@ -121,12 +121,12 @@ longer matches and export refuses. Re-run the approval for the new design.
   writer, following the flasher class in
   tests/tuicad/acceptance/test_end_to_end.py. The pipeline accepts any
   class unchanged.
-- Different LLM provider: write a driver returning
-  complete(messages) -> str (see src/tuicad/agent/llm.py). The planner
-  is provider-agnostic.
+- AI-driven boards: install the tuicad skill in your agent harness. Your
+  agent then writes the ops itself and drives the same pipeline - no new
+  code needed, which is the point.
 - Tests, from the repo root under KiCad's bundled Python:
 
-      & "C:\Program Files\KiCad\10.0\bin\python.exe" -m unittest discover -s tests -t .
+      & "C:\Program Files\KiCad\10.0\bin\python.exe" -c "import sys; sys.path.insert(0, 'src'); import unittest; raise SystemExit(0 if unittest.TextTestRunner().run(unittest.defaultTestLoader.discover('tests', top_level_dir='.')).wasSuccessful() else 1)"
 
 ## 9. Where things live
 
@@ -136,11 +136,9 @@ longer matches and export refuses. Re-run the approval for the new design.
       design/drc.py        the DRC gate (kicad-cli, fail-closed)
       fab/export.py        approval-gated fab export (verified artifacts)
       fab/approval.py      the user-facing approval issuer
-      agent/loop.py        the design loop
-      agent/llm.py         the LLM planner plus the NVIDIA driver
-      agent/repair.py      the plan, DRC, repair loop
+      agent/loop.py        the design loop (planner protocol + run_design_loop)
       build.py             the build entry point and storage-room layout
-    tests/                 the suite (68 tests; run command in section 8)
+    tests/                 the suite (53 tests; run command in section 8)
     tuicad.cmd     the launcher
     PCB STORAGE ROOM/      your builds (gitignored, regenerable)
 

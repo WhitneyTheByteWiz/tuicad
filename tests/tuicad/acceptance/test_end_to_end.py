@@ -1,7 +1,7 @@
 """v1 acceptance: 555 LED flasher, intent -> design -> DRC -> approval -> fab.
 
 This exercises the real pipeline against the installed KiCad: a deterministic
-planner stands in for the LLM design step, but every downstream gate is the
+planner stands in for the agent design step, but every downstream gate is the
 production implementation (design ops -> pcbnew project -> kicad-cli DRC ->
 user approval token -> kicad-cli fab export).
 
@@ -110,7 +110,7 @@ _SYMBOL_FOR = (
 
 
 # --------------------------------------------------------------------------- #
-# Deterministic stand-in for the LLM design step
+# Deterministic stand-in for the agent design step
 # --------------------------------------------------------------------------- #
 def pad_point(footprint: str, origin: Point, pad: str) -> Point:
     """Sheet coordinate of a pad of an unrotated library footprint."""
@@ -247,7 +247,7 @@ def _shield_points(reference: str) -> list[Point]:
 
 
 class Stub555Planner:
-    """Deterministic design decision layer: the LLM's v1 stand-in."""
+    """Deterministic design decision layer: a stand-in for the agent itself."""
 
     def plan(self, intent: UserIntent) -> list[DesignOp]:
         if intent.description != INTENT_TEXT:
