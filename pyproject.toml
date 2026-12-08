@@ -3,10 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ai-kicad"
+name = "tuicad"
 version = "0.1.0"
-description = "AI agent that designs manufacturable KiCad boards from plain-English intent"
+description = "TUICAD - describe a board in plain English, get a manufacturable KiCad PCB (DRC-gated, fab-ready)"
+readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["kicad", "pcb", "eda", "ai-agent", "gerber"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

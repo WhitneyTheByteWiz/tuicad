@@ -1,1 +1,1 @@
-"""Test suite for the AI KiCad agent."""
+"""Test suite for the TUICAD."""

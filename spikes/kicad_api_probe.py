@@ -1,6 +1,6 @@
 """Spike: probe the KiCad Python scripting API on the installed KiCad.
 
-Answers, with evidence, whether the AI KiCad agent can:
+Answers, with evidence, whether the TUICAD can:
   * create a KiCad project (.kicad_pro / .kicad_sch / .kicad_pcb)
   * author a schematic with real library symbols and export netlist + BOM
   * create a PCB, place footprints, and route tracks/vias
@@ -241,7 +241,7 @@ def write_schematic(symbols_dir: Path, path: Path) -> dict:
     path.write_text(
         "(kicad_sch\n"
         f"\t(version {SCHEMATIC_FORMAT_VERSION})\n"
-        '\t(generator "ai-kicad-probe")\n'
+        '\t(generator "tuicad-probe")\n'
         '\t(generator_version "10.0")\n'
         f'\t(uuid "{root_uuid}")\n'
         '\t(paper "A4")\n'

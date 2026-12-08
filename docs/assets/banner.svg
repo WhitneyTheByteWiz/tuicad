@@ -47,14 +47,14 @@
     <rect class="scan" x="-40" y="0" width="80" height="230" fill="url(#scanglare)"/>
   </g>
   <g class="fade1">
-    <text x="60" y="78" font-size="40" font-weight="700" letter-spacing="1.5" fill="#e6edf3">AI KICAD AGENT</text>
+    <text x="60" y="78" font-size="40" font-weight="700" letter-spacing="1.5" fill="#e6edf3">TUICAD</text>
   </g>
   <g class="fade2">
     <text x="60" y="106" font-size="14" fill="#8b949e">describe a board, get a manufacturable PCB - schematic, routing, DRC, Gerbers, 3D</text>
   </g>
   <g class="fade3" font-size="13">
     <text x="60" y="145" fill="#39d353">$</text>
-    <text x="76" y="145" fill="#c9d1d9">ai-kicad-build.cmd "design me a drone flight controller"</text>
+    <text x="76" y="145" fill="#c9d1d9">tuicad.cmd "design me a drone flight controller"</text>
   </g>
   <rect class="blink" x="490" y="134" width="8" height="15" fill="#39d353"/>
 </svg>

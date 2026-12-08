@@ -62,7 +62,7 @@ Created .kicad_pro (valid JSON, accepted by kicad-cli during DRC)
 ```
 
 Artifacts:
-- `$HOME\ai-kicad\spikes\probe_workspace\probe.kicad_pro`
+- `$HOME\tuicad\spikes\probe_workspace\probe.kicad_pro`
 
 ### schematic_creation — PASS
 
@@ -96,9 +96,9 @@ Authored .kicad_sch by S-expression; KiCad exported netlist and BOM
 ```
 
 Artifacts:
-- `$HOME\ai-kicad\spikes\probe_workspace\probe.kicad_sch`
-- `$HOME\ai-kicad\spikes\probe_workspace\probe.net`
-- `$HOME\ai-kicad\spikes\probe_workspace\bom.csv`
+- `$HOME\tuicad\spikes\probe_workspace\probe.kicad_sch`
+- `$HOME\tuicad\spikes\probe_workspace\probe.net`
+- `$HOME\tuicad\spikes\probe_workspace\bom.csv`
 
 ### pcb_creation — PASS
 
@@ -115,7 +115,7 @@ Created and reloaded a 2-layer .kicad_pcb with a 40x30 mm board outline
 ```
 
 Artifacts:
-- `$HOME\ai-kicad\spikes\probe_workspace\probe.kicad_pcb`
+- `$HOME\tuicad\spikes\probe_workspace\probe.kicad_pcb`
 
 ### component_placement — PASS
 
@@ -183,7 +183,7 @@ Headless DRC via kicad-cli returns machine-readable JSON; fixture is clean (0 vi
 ```
 
 Artifacts:
-- `$HOME\ai-kicad\spikes\probe_workspace\drc.json`
+- `$HOME\tuicad\spikes\probe_workspace\drc.json`
 
 ### fab_export — PASS
 
@@ -217,17 +217,17 @@ Exported all four fab artifact types: Gerbers, Excellon drill, BOM, pick-and-pla
 ```
 
 Artifacts:
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-B_Cu.gbl`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-B_Mask.gbs`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-B_Silkscreen.gbo`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-Edge_Cuts.gm1`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-F_Cu.gtl`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-F_Mask.gts`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-F_Silkscreen.gto`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe-job.gbrjob`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\probe.drl`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\pick_and_place.csv`
-- `$HOME\ai-kicad\spikes\probe_workspace\fab\bom.csv`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-B_Cu.gbl`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-B_Mask.gbs`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-B_Silkscreen.gbo`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-Edge_Cuts.gm1`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-F_Cu.gtl`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-F_Mask.gts`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-F_Silkscreen.gto`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe-job.gbrjob`
+- `$HOME\tuicad\spikes\probe_workspace\fab\probe.drl`
+- `$HOME\tuicad\spikes\probe_workspace\fab\pick_and_place.csv`
+- `$HOME\tuicad\spikes\probe_workspace\fab\bom.csv`
 
 ## Findings that shape the implementation
 

@@ -31,7 +31,7 @@
 
   <g class="wipe">
     <rect x="20" y="24" width="250" height="90" rx="8" fill="#0d1117" stroke="#30363d"/>
-    <text x="34" y="48" font-size="11" fill="#39d353">$ ai-kicad-build</text>
+    <text x="34" y="48" font-size="11" fill="#39d353">$ tuicad-build</text>
     <g clip-path="url(#typing)">
       <text x="34" y="68" font-size="11" fill="#c9d1d9">"555 flasher, 4 LEDs, USB-C"</text>
     </g>
@@ -40,7 +40,7 @@
 
   <g class="wipe w2">
     <rect x="320" y="24" width="220" height="90" rx="8" fill="#0d1117" stroke="#30363d"/>
-    <text x="334" y="46" font-size="10" fill="#8b949e">skill: ai-kicad-agent</text>
+    <text x="334" y="46" font-size="10" fill="#8b949e">skill: tuicad</text>
     <g font-size="9" fill="#c9d1d9">
       <rect x="331" y="56" width="64" height="16" rx="4" fill="#132033" stroke="#58a6ff"/>
       <text x="336" y="67">design ops</text>

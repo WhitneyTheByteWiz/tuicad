@@ -11,5 +11,5 @@ __pycache__/
 # Generated acceptance-run fab artifacts
 out/
 
-# Filed builds (regenerate with python -m ai_kicad.build)
+# Filed builds (regenerate with python -m tuicad.build)
 PCB STORAGE ROOM/

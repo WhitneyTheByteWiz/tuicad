@@ -1,4 +1,4 @@
-# AI KiCad Agent - Operator's Manual
+# TUICAD - Operator's Manual
 
 Design a printed circuit board by describing it in everyday description. The agent
 builds the schematic, routes the board, checks it against KiCad's real DRC,
@@ -18,16 +18,16 @@ folder is what JLCPCB/Pcbway accept.
   "setx NVIDIA_API_KEY your-key", then reopen the terminal. The launcher
   tells you if it is missing.
 - An approval secret, any string you choose, for the approval gate:
-  "setx AI_KICAD_APPROVAL_SECRET your-secret"
+  "setx tuicad_APPROVAL_SECRET your-secret"
 
 ## 2. Build a board (the one command)
 
     cd the repo root
-    ai-kicad-build.cmd "what you want to build" --planner llm --auto-approve
+    tuicad.cmd "what you want to build" --planner llm --auto-approve
 
 Example:
 
-    ai-kicad-build.cmd "USB-powered 555-timer LED flasher, 4 LEDs, USB-C in, two mounting holes" --planner llm --auto-approve
+    tuicad.cmd "USB-powered 555-timer LED flasher, 4 LEDs, USB-C in, two mounting holes" --planner llm --auto-approve
 
 What happens, in order: your description becomes a design specification,
 the planner produces the circuit, KiCad builds the board and schematic,
@@ -91,7 +91,7 @@ design (board bytes plus schematic). Two ways to satisfy it:
 - Manually, for anything you did not watch being built. The build prints
   the exact command to run, for example:
 
-      python -m ai_kicad.fab.approval "PCB STORAGE ROOM/.../design/name.kicad_pcb" --schematic ".../name.kicad_sch"
+      python -m tuicad.fab.approval "PCB STORAGE ROOM/.../design/name.kicad_pcb" --schematic ".../name.kicad_sch"
 
   then pass the printed token with --approval-token.
 
@@ -119,10 +119,10 @@ longer matches and export refuses. Re-run the approval for the new design.
 
 - New board class: a planner (plan(intent) -> ops) plus a schematic
   writer, following the flasher class in
-  tests/ai_kicad/acceptance/test_end_to_end.py. The pipeline accepts any
+  tests/tuicad/acceptance/test_end_to_end.py. The pipeline accepts any
   class unchanged.
 - Different LLM provider: write a driver returning
-  complete(messages) -> str (see src/ai_kicad/agent/llm.py). The planner
+  complete(messages) -> str (see src/tuicad/agent/llm.py). The planner
   is provider-agnostic.
 - Tests, from the repo root under KiCad's bundled Python:
 
@@ -130,7 +130,7 @@ longer matches and export refuses. Re-run the approval for the new design.
 
 ## 9. Where things live
 
-    src/ai_kicad/
+    src/tuicad/
       design/ops.py        the design-operation schema (validated atomically)
       design/apply.py      applying ops to a real pcbnew project
       design/drc.py        the DRC gate (kicad-cli, fail-closed)
@@ -141,8 +141,8 @@ longer matches and export refuses. Re-run the approval for the new design.
       agent/repair.py      the plan, DRC, repair loop
       build.py             the build entry point and storage-room layout
     tests/                 the suite (68 tests; run command in section 8)
-    ai-kicad-build.cmd     the launcher
+    tuicad.cmd     the launcher
     PCB STORAGE ROOM/      your builds (gitignored, regenerable)
 
-The ai-kicad-agent skill in your agent harness documents the KiCad
+The tuicad skill in your agent harness documents the KiCad
 automation specifics for AI sessions working in this repo.
