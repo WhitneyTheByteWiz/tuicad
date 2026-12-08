@@ -7,14 +7,14 @@
 
 # TUICAD
 
-**TUICAD connects your terminal AI to the real KiCad toolchain — so the AI that chats with you is the one that designs the board.**
+**TUICAD connects your CLI BASED AI to the KiCad tool chain — so the AI that chats with you is the one that designs the board.**
 
 You describe the board you want to create then, your agent (Claude Code, Codex, any  CLI Based AI with the `/tuicad` skill) designs the circuit — topology, parts, values, placement, routing — and drives TUICAD, which builds the design in KiCad, gates it (DRC + your signed approval), and files a fab-ready package: Gerbers, drill, BOM, pick-and-place, 3D models.
 
 
 ## Who this is for?
 
-- **Makers and engineers** who want their AI BASED CLI to produce a Good, DRC-clean, orderable board.
+- **PCB Enthusiasts** who want their AI BASED CLI to produce a Good, DRC-clean, orderable board.
 - **Agent builders** who want a working reference for driving KiCad (`pcbnew`, `kicad-cli`) from an agent.
 - **Not (yet)** for high-speed/HDI designs.
 
