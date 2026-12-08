@@ -1,6 +1,6 @@
 ![TUICAD](docs/assets/banner.svg)
 
-[![tests](https://img.shields.io/badge/tests-68%20passing-brightgreen)](MANUAL.md)
+[![tests](https://img.shields.io/badge/tests-53%20passing-brightgreen)](MANUAL.md)
 [![kicad](https://img.shields.io/badge/KiCad-10-4b48d6)](MANUAL.md)
 [![python](https://img.shields.io/badge/python-3.11%2B-blue)](MANUAL.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
