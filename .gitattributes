@@ -1,0 +1,6 @@
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.kicad_pcb text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_pro text eol=lf

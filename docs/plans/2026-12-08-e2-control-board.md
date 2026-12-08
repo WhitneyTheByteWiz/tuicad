@@ -30,7 +30,7 @@ schematic, fab package, 3D and report, DRC-clean.
 
 1. [ ] Probe footprints in the KiCad 10 library; pick every part.
 2. [ ] Author spec.md (blocks, pinout, formulas, assumptions) -> build dir.
-3. [ ] Write `src/ai_kicad/boards/e2_control.py`: component table, netlist,
+3. [ ] Write `src/tuicad/boards/e2_control.py`: component table, netlist,
        placement, maze router, deterministic planner, schematic writer.
 4. [ ] Route, run DRC, iterate to 0 violations / 0 unconnected / 0 parity.
 5. [ ] Export fab + 3D, file under `PCB STORAGE ROOM/e2-control-<stamp>`.

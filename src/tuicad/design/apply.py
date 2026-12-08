@@ -223,21 +223,75 @@ def find_footprint_library_dir() -> Path:
             )
         return path
 
+    candidates: list[Path] = _footprint_candidates()
+    if not candidates:
+        raise FileNotFoundError(
+            "KiCad footprint libraries not found; set KICAD_FOOTPRINT_DIR "
+            "or KICAD_SHARE_DIR (the directory containing share/kicad)"
+        )
+    return sorted(candidates, key=_version_key)[-1]
+
+
+def _library_candidates(kind: str) -> list[Path]:
+    """Candidate directories for a KiCad asset tree (``kind`` is
+    ``footprints`` or ``symbols``), across Windows, macOS and Linux."""
+    override = os.environ.get("KICAD_SHARE_DIR")
     candidates: list[Path] = []
-    install_roots = (
+    if override:
+        base = Path(override)
+        for sub in (base / "share" / "kicad" / kind, base / kind):
+            if sub.is_dir():
+                candidates.append(sub)
+    # Windows: <root>/<version>/share/kicad/<kind>
+    for root in (
         Path(r"C:\Program Files\KiCad"),
         Path(r"C:\Program Files (x86)\KiCad"),
-    )
-    for root in install_roots:
+    ):
         if root.is_dir():
             candidates += [
                 path
-                for path in root.glob("*/share/kicad/footprints")
+                for path in root.glob(f"*/share/kicad/{kind}")
                 if path.is_dir()
             ]
+    # macOS: the KiCad app bundle
+    mac_root = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport")
+    for path in (mac_root / kind, mac_root / "kicad" / kind):
+        if path.is_dir():
+            candidates.append(path)
+    # Linux: distro packages on the filesystem (PATH is not used for data)
+    for path in (
+        Path(f"/usr/share/kicad/{kind}"),
+        Path(f"/usr/local/share/kicad/{kind}"),
+        Path(f"/usr/share/kicad/kicad/{kind}"),
+    ):
+        if path.is_dir():
+            candidates.append(path)
+    return candidates
+
+
+def _footprint_candidates() -> list[Path]:
+    return _library_candidates("footprints")
+
+
+def find_symbol_library_dir() -> Path:
+    """Locate the installed KiCad symbol libraries.
+
+    ``KICAD_SYMBOL_DIR`` overrides discovery; otherwise the same per-OS
+    search as :func:`find_footprint_library_dir` is used.
+    """
+    override = os.environ.get("KICAD_SYMBOL_DIR")
+    if override:
+        path = Path(override)
+        if not path.is_dir():
+            raise FileNotFoundError(
+                f"KICAD_SYMBOL_DIR={override!r} is not a directory"
+            )
+        return path
+    candidates = _library_candidates("symbols")
     if not candidates:
         raise FileNotFoundError(
-            "KiCad footprint libraries not found; set KICAD_FOOTPRINT_DIR"
+            "KiCad symbol libraries not found; set KICAD_SYMBOL_DIR "
+            "or KICAD_SHARE_DIR (the directory containing share/kicad)"
         )
     return sorted(candidates, key=_version_key)[-1]
 
@@ -446,4 +500,5 @@ __all__ = [
     "ProjectHandle",
     "apply_ops",
     "find_footprint_library_dir",
+    "find_symbol_library_dir",
 ]

@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -102,7 +103,11 @@ def _version_key(path: Path) -> tuple[int, ...]:
 
 
 def find_kicad_cli() -> Path:
-    """Locate ``kicad-cli``; ``KICAD_BIN`` overrides discovery."""
+    """Locate ``kicad-cli``; ``KICAD_BIN`` overrides discovery.
+
+    Discovery order: ``KICAD_BIN`` override, then ``PATH``, then the usual
+    per-OS install locations (newest version wins where KiCad is versioned).
+    """
     override = os.environ.get("KICAD_BIN")
     if override:
         base = Path(override)
@@ -114,7 +119,12 @@ def find_kicad_cli() -> Path:
             f"KICAD_BIN={override!r} does not contain kicad-cli"
         )
 
+    on_path = shutil.which("kicad-cli")
+    if on_path:
+        return Path(on_path)
+
     candidates: list[Path] = []
+    # Windows: <root>/<version>/bin/kicad-cli.exe
     for root in (
         Path(r"C:\Program Files\KiCad"),
         Path(r"C:\Program Files (x86)\KiCad"),
@@ -126,9 +136,23 @@ def find_kicad_cli() -> Path:
                 candidate = bin_dir / name
                 if candidate.is_file():
                     candidates.append(candidate)
+    # macOS: the KiCad app bundle
+    mac_cli = Path("/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
+    if mac_cli.is_file():
+        candidates.append(mac_cli)
+    # Linux: distro packages on PATH are covered by which(); these are the
+    # common non-PATH locations (flatpak, /usr/local)
+    for candidate in (
+        Path("/usr/local/bin/kicad-cli"),
+        Path("/usr/bin/kicad-cli"),
+    ):
+        if candidate.is_file():
+            candidates.append(candidate)
+
     if not candidates:
         raise FileNotFoundError(
-            "kicad-cli not found; set KICAD_BIN to the KiCad bin directory"
+            "kicad-cli not found; install KiCad, or set KICAD_BIN to the "
+            "directory containing kicad-cli"
         )
     return sorted(candidates, key=_version_key)[-1]
 

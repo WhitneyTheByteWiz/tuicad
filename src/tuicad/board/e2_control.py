@@ -20,9 +20,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-from ai_kicad.design.apply import ProjectHandle
-from ai_kicad.design.drc import run_drc
-from ai_kicad.design.ops import (
+from tuicad.design.apply import ProjectHandle
+from tuicad.design.drc import run_drc
+from tuicad.design.ops import (
     AddNet,
     AddTrack,
     AddVia,
@@ -32,11 +32,16 @@ from ai_kicad.design.ops import (
     SetBoardOutline,
     UserIntent,
 )
-from ai_kicad.design.apply import find_footprint_library_dir
+from tuicad.design.apply import find_footprint_library_dir, find_symbol_library_dir
 
-_KICAD_ROOT = Path(r"C:\Program Files\KiCad\10.0")
-_FOOTPRINTS = _KICAD_ROOT / "share" / "kicad" / "footprints"
-_SYMBOLS = _KICAD_ROOT / "share" / "kicad" / "symbols"
+# Library locations are discovered per platform (KICAD_FOOTPRINT_DIR /
+# KICAD_SYMBOL_DIR / KICAD_SHARE_DIR override); see design/apply.py.
+def _footprints() -> Path:
+    return find_footprint_library_dir()
+
+
+def _symbols() -> Path:
+    return find_symbol_library_dir()
 
 # (library, footprint, reference, value, position, pad->net)
 PARTS: tuple[tuple[str, str, str, str, Point, dict[str, str]], ...] = (
@@ -157,7 +162,7 @@ def pad_point(footprint: str, origin: Point, pad: str) -> Point:
     """Sheet coordinate of a pad of an unrotated library footprint."""
     import pcbnew
     library, name = footprint.split(":", 1)
-    loaded = pcbnew.FootprintLoad(str(_FOOTPRINTS / f"{library}.pretty"), name)
+    loaded = pcbnew.FootprintLoad(str(_footprints() / f"{library}.pretty"), name)
     if loaded is None:
         raise ValueError(f"footprint {footprint!r} not found")
     found = loaded.FindPadByNumber(pad)
@@ -171,7 +176,7 @@ def pad_point(footprint: str, origin: Point, pad: str) -> Point:
 def _pad_attr_smd(footprint: str, pad: str) -> bool:
     import pcbnew
     library, name = footprint.split(":", 1)
-    loaded = pcbnew.FootprintLoad(str(_FOOTPRINTS / f"{library}.pretty"), name)
+    loaded = pcbnew.FootprintLoad(str(_footprints() / f"{library}.pretty"), name)
     return loaded.FindPadByNumber(pad).GetAttribute() == pcbnew.PAD_ATTRIB_SMD
 
 
@@ -329,7 +334,7 @@ def _route() -> tuple[list[AddTrack], list[AddVia]]:
 # Schematic authoring (KiCad exposes no schematic Python API)
 # --------------------------------------------------------------------------- #
 def _symbol_block(library: str, name: str) -> str:
-    text = (_SYMBOLS / f"{library}.kicad_sym").read_text(encoding="utf-8")
+    text = (_symbols() / f"{library}.kicad_sym").read_text(encoding="utf-8")
     marker = f'\t(symbol "{name}"'
     start = text.find(marker)
     if start < 0:
@@ -425,7 +430,7 @@ def write_schematic(path: Path, project_name: str) -> None:
         lib_blocks.append(block.replace(f'(symbol "{first_quote}"',
                                         f'(symbol "{key}"', 1))
     path.write_text(
-        "(kicad_sch\n\t(version 20260306)\n\t(generator \"ai-kicad\")\n"
+        "(kicad_sch\n\t(version 20260306)\n\t(generator \"tuicad\")\n"
         '\t(generator_version "10.0")\n' + f'\t(uuid "{root}")\n\t(paper "A4")\n'
         "\t(lib_symbols\n" + "\n".join(lib_blocks) + "\n\t)\n"
         + "".join(placed) + "".join(labels)

@@ -8,7 +8,7 @@ relays and a fused 230 V mains section on a 2-layer board.
 The mains section (LINE_L / LINE_N / LINE_FUSED / SW_EVAP / SW_DEFROST) is
 hand-routed here because its 3.2 mm creepage is a layout decision, not
 something to discover by search; everything low-voltage is maze-routed by
-``ai_kicad.design.router`` with mains copper treated as a 3.2 mm keep-out.
+``tuicad.design.router`` with mains copper treated as a 3.2 mm keep-out.
 """
 
 from __future__ import annotations
@@ -19,10 +19,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ai_kicad.design.apply import KicadProject, find_footprint_library_dir
-from ai_kicad.design.drc import run_drc
-from ai_kicad.design.ops import AddNet, DesignOp, PlaceComponent, SetBoardOutline, UserIntent
-from ai_kicad.design.router import Pad, SeedTrack, route
+from tuicad.design.apply import KicadProject, find_footprint_library_dir
+from tuicad.design.drc import run_drc
+from tuicad.design.ops import AddNet, DesignOp, PlaceComponent, SetBoardOutline, UserIntent
+from tuicad.design.router import Pad, SeedTrack, route
 
 BOARD_W, BOARD_H = 200.0, 140.0
 INTENT = (
@@ -224,7 +224,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     board = out / "e2-control.kicad_pcb"
 
-    from ai_kicad.agent.loop import run_design_loop
+    from tuicad.agent.loop import run_design_loop
 
     class Planner:
         def plan(self, intent: UserIntent):
@@ -246,7 +246,7 @@ def main() -> int:
         "schematic_parity": list(drc.schematic_parity),
     }, indent=2, default=str), encoding="utf-8")
     if args.preview:
-        from ai_kicad.boards.e2_preview import render
+        from tuicad.boards.e2_preview import render
 
         render(board, out / "e2-control.png")
         print(f"preview: {out / 'e2-control.png'}")

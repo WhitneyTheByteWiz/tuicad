@@ -18,7 +18,7 @@ import heapq
 from dataclasses import dataclass, field
 from typing import Iterable, Sequence
 
-from ai_kicad.design.ops import AddTrack, AddVia, Point
+from tuicad.design.ops import AddTrack, AddVia, Point
 
 GRID = 0.25
 LV_WIDTH = 0.3
