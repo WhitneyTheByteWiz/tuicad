@@ -9,15 +9,14 @@
 
 **TUICAD connects your terminal AI to the real KiCad toolchain — so the AI that chats with you is the one that designs the board.**
 
-You describe the board in plain English. Your agent (Claude Code, Codex, any terminal AI with the `tuicad` skill) decides the circuit — topology, parts, values, placement, routing — and drives TUICAD, which builds the design in real KiCad, gates it (DRC + your signed approval), and files a fab-ready package: Gerbers, drill, BOM, pick-and-place, 3D models.
+You describe the board you want to create then, your agent (Claude Code, Codex, any  CLI Based AI with the `/tuicad` skill) designs the circuit — topology, parts, values, placement, routing — and drives TUICAD, which builds the design in KiCad, gates it (DRC + your signed approval), and files a fab-ready package: Gerbers, drill, BOM, pick-and-place, 3D models.
 
-There is **no built-in LLM** and **no API key to manage**. The intelligence is your agent; TUICAD is the hands and the gates.
 
-## Who this is for
+## Who this is for?
 
-- **Makers and engineers** who want their terminal AI to produce a real, DRC-clean, orderable board — not a chat answer about one.
+- **Makers and engineers** who want their AI BASED CLI to produce a Good, DRC-clean, orderable board.
 - **Agent builders** who want a working reference for driving KiCad (`pcbnew`, `kicad-cli`) from an agent.
-- **Not (yet)** for high-speed/HDI designs: TUICAD targets simple 2-layer boards today.
+- **Not (yet)** for high-speed/HDI designs.
 
 ## Quick start
 
@@ -26,10 +25,10 @@ Requirements: [KiCad 10](https://www.kicad.org/download/) (tested on Windows), P
 ```bat
 git clone https://github.com/WhitneyTheByteWiz/tuicad.git
 cd tuicad
-tuicad.cmd "USB-powered 555-timer LED flasher, 4 LEDs, USB-C in"
+tuicad.cmd "USB-powered 555-timer LED flasher,ets..."
 ```
 
-That runs the shipped 555-flasher class and needs nothing else. To build *your* board, open this repo in your terminal AI (with the `tuicad` skill installed — see [MANUAL.md](MANUAL.md)) and ask it to design it; it writes the design ops, drives the pipeline, and iterates until DRC is clean.
+That runs the shipped 555-flasher class and needs nothing else. To build *your* board, open this repo in your terminal AI (with the `/tuicad` skill installed — see [MANUAL.md](MANUAL.md)) and ask it to design it; it writes the design ops, drives the pipeline, and iterates until DRC is clean.
 
 > Approval: every build stops at a signed-approval gate before fab export. The gate is enforced by the pipeline, not by politeness. `--auto-approve` is for runs you are driving yourself.
 
@@ -43,12 +42,7 @@ PCB STORAGE ROOM/<name>-<timestamp>/
   spec.md  report.md                                  (what ran, what it scored)
 ```
 
-## How it works
-
-1. **You describe** the board in plain English.
-2. **Your agent designs it** — circuit, schematic, placement, routing — driving the real KiCad binaries, not a model of them.
-3. **Two gates**: (1) `kicad-cli` DRC must report 0 violations / 0 unconnected / 0 schematic-parity issues; (2) your approval, HMAC-signed and bound to that exact design.
-4. **You get** fab-ready files plus the editable KiCad project for the next revision.
+##
 
 ![how it works](docs/assets/demo.svg)
 
