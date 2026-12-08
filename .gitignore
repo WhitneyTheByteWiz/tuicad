@@ -1,0 +1,15 @@
+# Generated probe artifacts (regenerate with spikes/kicad_api_probe.py)
+spikes/probe_workspace/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.scratch/
+
+# Generated acceptance-run fab artifacts
+out/
+
+# Filed builds (regenerate with python -m ai_kicad.build)
+PCB STORAGE ROOM/

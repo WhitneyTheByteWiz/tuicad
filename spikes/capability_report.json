@@ -1,0 +1,209 @@
+{
+  "generated": "2026-12-04T20:23:17",
+  "runtime_seconds": 8.29,
+  "capabilities": [
+    {
+      "name": "environment",
+      "status": "PASS",
+      "summary": "KiCad 10.0.6 with bundled Python 3.11.5",
+      "details": {
+        "python": "3.11.5",
+        "python_executable": "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe",
+        "pcbnew_version": "10.0.6",
+        "kicad_bin": "C:\\Program Files\\KiCad\\10.0\\bin",
+        "kicad_cli": "C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.exe",
+        "cli_version": "10.0.6",
+        "symbol_lib": "C:\\Program Files\\KiCad\\10.0\\share\\kicad\\symbols",
+        "footprint_lib": "C:\\Program Files\\KiCad\\10.0\\share\\kicad\\footprints"
+      },
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "name": "project_creation",
+      "status": "PASS",
+      "summary": "Created .kicad_pro (valid JSON, accepted by kicad-cli during DRC)",
+      "details": {
+        "path": "spikes\\probe_workspace\\probe.kicad_pro",
+        "bytes": 247,
+        "keys": [
+          "board",
+          "boards",
+          "cvpcb",
+          "libraries",
+          "meta",
+          "net_settings",
+          "pcbnew",
+          "schematic",
+          "sheets",
+          "text_variables"
+        ]
+      },
+      "artifacts": [
+        "spikes\\probe_workspace\\probe.kicad_pro"
+      ],
+      "error": null
+    },
+    {
+      "name": "schematic_creation",
+      "status": "PASS",
+      "summary": "Authored .kicad_sch by S-expression; KiCad exported netlist and BOM",
+      "details": {
+        "path": "spikes\\probe_workspace\\probe.kicad_sch",
+        "bytes": 14524,
+        "symbols": [
+          "R1",
+          "D1",
+          "J1"
+        ],
+        "netlist_components": [
+          "D1",
+          "J1",
+          "R1"
+        ],
+        "netlist_nets": [
+          "/GND",
+          "/LED_A",
+          "/VCC"
+        ],
+        "bom_rows": [
+          "D1",
+          "J1",
+          "R1"
+        ]
+      },
+      "artifacts": [
+        "spikes\\probe_workspace\\probe.kicad_sch",
+        "spikes\\probe_workspace\\probe.net",
+        "spikes\\probe_workspace\\bom.csv"
+      ],
+      "error": null
+    },
+    {
+      "name": "pcb_creation",
+      "status": "PASS",
+      "summary": "Created and reloaded a 2-layer .kicad_pcb with a 40x30 mm board outline",
+      "details": {
+        "path": "spikes\\probe_workspace\\probe.kicad_pcb",
+        "footprints": 3,
+        "tracks_and_vias": 7,
+        "unconnected_before_save": 0,
+        "bytes": 15375
+      },
+      "artifacts": [
+        "spikes\\probe_workspace\\probe.kicad_pcb"
+      ],
+      "error": null
+    },
+    {
+      "name": "component_placement",
+      "status": "PASS",
+      "summary": "Placed 3 library footprints; reference/value/position/pad-net survive save+reload",
+      "details": {
+        "footprints": [
+          "D1",
+          "J1",
+          "R1"
+        ],
+        "positions": {
+          "J1": [
+            70.0,
+            75.0
+          ],
+          "R1": [
+            60.0,
+            60.0
+          ],
+          "D1": [
+            80.0,
+            60.0
+          ]
+        },
+        "pad_nets": {
+          "J1.1": "/VCC",
+          "J1.2": "/GND",
+          "R1.1": "/VCC",
+          "R1.2": "/LED_A",
+          "D1.1": "/LED_A",
+          "D1.2": "/GND"
+        }
+      },
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "name": "routing",
+      "status": "PASS",
+      "summary": "Routed all 3 nets on 2 layers (6 tracks + 1 via); connectivity reports 0 unconnected",
+      "details": {
+        "tracks_and_vias": 7,
+        "unconnected": 0,
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "name": "drc",
+      "status": "PASS",
+      "summary": "Headless DRC via kicad-cli returns machine-readable JSON; fixture is clean (0 violations, 0 unconnected, 0 schematic-parity issues)",
+      "details": {
+        "violations": 0,
+        "unconnected": 0,
+        "schematic_parity": 0,
+        "report": "spikes\\probe_workspace\\drc.json",
+        "exit_code": 0
+      },
+      "artifacts": [
+        "spikes\\probe_workspace\\drc.json"
+      ],
+      "error": null
+    },
+    {
+      "name": "fab_export",
+      "status": "PASS",
+      "summary": "Exported all four fab artifact types: Gerbers, Excellon drill, BOM, pick-and-place",
+      "details": {
+        "gerbers": [
+          "probe-B_Cu.gbl",
+          "probe-B_Mask.gbs",
+          "probe-B_Silkscreen.gbo",
+          "probe-Edge_Cuts.gm1",
+          "probe-F_Cu.gtl",
+          "probe-F_Mask.gts",
+          "probe-F_Silkscreen.gto",
+          "probe-job.gbrjob"
+        ],
+        "drill": [
+          "probe.drl"
+        ],
+        "pick_and_place": [
+          "pick_and_place.csv"
+        ],
+        "bom": [
+          "bom.csv"
+        ],
+        "pnp_rows": 3,
+        "bom_rows": 3,
+        "directory": "spikes\\probe_workspace\\fab"
+      },
+      "artifacts": [
+        "spikes\\probe_workspace\\fab\\probe-B_Cu.gbl",
+        "spikes\\probe_workspace\\fab\\probe-B_Mask.gbs",
+        "spikes\\probe_workspace\\fab\\probe-B_Silkscreen.gbo",
+        "spikes\\probe_workspace\\fab\\probe-Edge_Cuts.gm1",
+        "spikes\\probe_workspace\\fab\\probe-F_Cu.gtl",
+        "spikes\\probe_workspace\\fab\\probe-F_Mask.gts",
+        "spikes\\probe_workspace\\fab\\probe-F_Silkscreen.gto",
+        "spikes\\probe_workspace\\fab\\probe-job.gbrjob",
+        "spikes\\probe_workspace\\fab\\probe.drl",
+        "spikes\\probe_workspace\\fab\\pick_and_place.csv",
+        "spikes\\probe_workspace\\fab\\bom.csv"
+      ],
+      "error": null
+    }
+  ]
+}
